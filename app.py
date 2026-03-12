@@ -67,13 +67,8 @@ def dashboard():
     users = cursor.fetchall()
     conn.close()
     
-    # Pass the query to the template so users can see it
     return render_template('dashboard.html', users=users, search=search_query, last_query=query)
 
-@app.route('/logout')
-def logout():
-    session.clear()
-    return redirect(url_for('login'))
 @app.route('/blind')
 def blind_injection():
     if 'user' not in session:
@@ -95,35 +90,11 @@ def blind_injection():
         conn.close()
         
         if result:
-            return "User Exists! (True)"
+            return render_template('blind_injection.html', result="User Exists! (True)", last_query=query)
         else:
-            return "User Not Found! (False)"
+            return render_template('blind_injection.html', result="User Not Found! (False)", last_query=query)
     except Exception as e:
-        return f"Error: {e}"
-    if 'user' not in session:
-        return redirect(url_for('login'))
-    
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    user_input = request.args.get('check', '')
-    
-    # Vulnerable Logic
-    query = f"SELECT 1 FROM users WHERE username = '{user_input}'"
-    
-    print(f"--- BLIND QUERY ---\n{query}\n-------------------")
-    
-    try:
-        cursor.execute(query)
-        result = cursor.fetchone()
-        conn.close()
-        
-        if result:
-            return "User Exists! (True)"
-        else:
-            return "User Not Found! (False)"
-    except Exception as e:
-        return f"Error: {e}"
+        return render_template('blind_injection.html', result=f"Error: {e}", last_query=query)
 
 @app.route('/time')
 def time_injection():
@@ -135,7 +106,7 @@ def time_injection():
     
     user_input = request.args.get('check', '')
     
-    # Vulnerable Logic with SLEEP
+    # Vulnerable Logic
     query = f"SELECT 1 FROM users WHERE username = '{user_input}'"
     
     print(f"--- TIME QUERY ---\n{query}\n-------------------")
@@ -146,18 +117,21 @@ def time_injection():
         conn.close()
         
         if result:
-            return "User Exists! (True)"
+            return render_template('time_based.html', result="User Exists! (True)", last_query=query)
         else:
-            return "User Not Found! (False)"
+            return render_template('time_based.html', result="User Not Found! (False)", last_query=query)
     except Exception as e:
-        return f"Error: {e}"
-    
+        return render_template('time_based.html', result=f"Error: {e}", last_query=query)
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('login'))
+
 if __name__ == '__main__':
     if not os.path.exists(DB_NAME):
         print("Database not found. Running init_db.py...")
         import init_db
         init_db.init_db()
     
-    # Run on localhost only for safety
     app.run(debug=True, host='127.0.0.1', port=5000)
-    

@@ -21,34 +21,45 @@
         body {
             background-color: var(--light-bg);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-bottom: 60px;
         }
         
-        /* Enterprise Header */
+        /* Mobile-First Header */
         .enterprise-header {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
-            padding: 1rem 0;
+            padding: 0.75rem 0;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
         
         .enterprise-header .navbar-brand {
             font-weight: 700;
-            font-size: 1.5rem;
+            font-size: 1.2rem;
         }
         
         .enterprise-header .nav-link {
             color: rgba(255,255,255,0.9) !important;
-            margin-left: 1rem;
+            margin-left: 0.5rem;
+            font-size: 0.9rem;
         }
         
-        .enterprise-header .nav-link:hover {
-            color: white !important;
-        }
-        
-        /* Main Container */
-        .container {
-            max-width: 1200px;
-            margin-top: 2rem;
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .enterprise-header .navbar-brand {
+                font-size: 1rem;
+            }
+            
+            .enterprise-header .nav-link {
+                font-size: 0.8rem;
+            }
+            
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
         }
         
         /* Card Styling */
@@ -56,24 +67,26 @@
             border: none;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
         
         .card-header {
             border-radius: 8px 8px 0 0 !important;
             font-weight: 600;
+            padding: 0.75rem 1rem;
         }
         
         /* Query Log */
         .query-log {
             background: #1e293b;
             color: #48bb78;
-            padding: 1rem;
+            padding: 0.75rem;
             border-radius: 5px;
             font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             border-left: 4px solid var(--accent-color);
-            margin-top: 1rem;
+            margin-top: 0.5rem;
+            word-wrap: break-word;
         }
         
         /* Status Badges */
@@ -98,8 +111,8 @@
         .enterprise-footer {
             background-color: var(--secondary-color);
             color: white;
-            padding: 2rem 0;
-            margin-top: 3rem;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
         }
         
         /* Alert Styling */
@@ -111,12 +124,25 @@
         /* Table Styling */
         .table {
             margin-bottom: 0;
+            font-size: 0.9rem;
         }
         
         .table thead th {
             background-color: var(--primary-color);
             color: white;
             border: none;
+            font-size: 0.85rem;
+        }
+        
+        /* Mobile Table */
+        @media (max-width: 768px) {
+            .table {
+                font-size: 0.8rem;
+            }
+            
+            .table thead th {
+                font-size: 0.75rem;
+            }
         }
         
         /* Progress Bar */
@@ -129,8 +155,8 @@
         .warning-banner {
             background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
             border-left: 4px solid var(--warning-color);
-            padding: 1rem;
-            margin-bottom: 1.5rem;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
             border-radius: 5px;
         }
         
@@ -149,6 +175,82 @@
         .level-3 { background-color: #fef3c7; color: #92400e; }
         .level-4 { background-color: #e9d8fd; color: #5b21b6; }
         .level-5 { background-color: #fed7d7; color: #c53030; }
+        
+        /* Mobile Navigation Bar */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            padding: 0.5rem 0;
+            z-index: 1000;
+        }
+        
+        .mobile-nav .nav-item {
+            text-align: center;
+            font-size: 0.7rem;
+        }
+        
+        .mobile-nav .nav-link {
+            color: var(--secondary-color);
+            padding: 0.5rem;
+        }
+        
+        .mobile-nav .nav-link.active {
+            color: var(--accent-color);
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+        
+        /* Educational Content */
+        .edu-content {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .edu-content h5 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .edu-content code {
+            background: #f1f5f9;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+        
+        .payload-box {
+            background: #1e293b;
+            color: #48bb78;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -158,7 +260,7 @@
             <div class="container">
                 <a class="navbar-brand" href="/">
                     <i class="fas fa-shield-alt"></i>
-                    SQLi Security Training Platform
+                    SQLi Training Platform
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
@@ -172,7 +274,7 @@
                             <a class="nav-link" href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="/blind"><i class="fas fa-eye"></i> Blind Injection</a>
+                            <a class="nav-link" href="/blind"><i class="fas fa-eye"></i> Blind</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="/time"><i class="fas fa-clock"></i> Time-Based</a>
@@ -202,25 +304,72 @@
         {% block content %}{% endblock %}
     </div>
 
-    <!-- Enterprise Footer -->
-    <footer class="enterprise-footer">
+    <!-- Mobile Navigation Bar -->
+    <nav class="mobile-nav">
         <div class="container">
             <div class="row">
-                <div class="col-md-6">
-                    <h5><i class="fas fa-shield-alt"></i> SQLi Security Training Platform</h5>
-                    <p class="text-muted">Enterprise-grade security training environment for educational purposes only.</p>
+                <div class="col-3">
+                    <a href="/" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <br>Home
+                    </a>
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <p class="text-muted mb-0">
-                        <i class="fas fa-info-circle"></i> 
-                        <strong>Warning:</strong> This is a controlled training environment. 
-                        Do not use for unauthorized testing.
-                    </p>
+                <div class="col-3">
+                    <a href="/dashboard" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <br>Dashboard
+                    </a>
+                </div>
+                <div class="col-3">
+                    <a href="/blind" class="nav-link">
+                        <i class="fas fa-eye"></i>
+                        <br>Blind
+                    </a>
+                </div>
+                <div class="col-3">
+                    <a href="/time" class="nav-link">
+                        <i class="fas fa-clock"></i>
+                        <br>Time
+                    </a>
                 </div>
             </div>
         </div>
-    </footer>
+    </nav>
 
+<!-- Enterprise Footer -->
+<footer class="enterprise-footer" style="background-color: #000;"> <!-- optional: dark background -->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5 style="color: white;"><i class="fas fa-shield-alt"></i> SQLi Training Platform by Mouz Ishaq</h5>
+                <p class="small" style="color: white;">
+                    Enterprise-grade security training environment for educational purposes only.
+                </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="small mb-0" style="color: white;">
+                    <i class="fas fa-info-circle"></i> 
+                    <strong>Warning:</strong> This is a controlled training environment. 
+                    Do not use for unauthorized testing.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Copy to clipboard functionality
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const code = this.parentElement.querySelector('code').innerText;
+                navigator.clipboard.writeText(code).then(() => {
+                    this.textContent = 'Copied!';
+                    setTimeout(() => {
+                        this.textContent = 'Copy';
+                    }, 2000);
+                });
+            });
+        });
+    </script>
 </body>
 </html>
