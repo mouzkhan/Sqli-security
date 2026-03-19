@@ -17,10 +17,6 @@ Enterprise-grade SQL Injection training platform for security professionals and 
 - ✅ Training Progress Tracking
 - ✅ Enterprise-Level UI
 
-## 🚀 Installation
-
-1. **Install Python 3.10+** (Recommended: Python 3.11)
-2. **Create virtual environment:**
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate
+## View the Project 
+  you can check the full project here
+    https://sqli-security.vercel.app/login
