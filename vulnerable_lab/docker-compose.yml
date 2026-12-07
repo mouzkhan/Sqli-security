@@ -1,0 +1,51 @@
+# Vulnerable SQL Injection Lab - Docker Compose Configuration
+# 
+# WARNING: This application is intentionally vulnerable. Do not expose to public networks.
+# Only run on localhost for educational purposes.
+
+version: '3.8'
+
+services:
+  vulnerable_lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sqli-lab-vulnerable
+    environment:
+      - FLASK_ENV=development
+      - VULNERABLE_DB=/app/vulnerable_lab.db
+    ports:
+      # Bind only to localhost - never expose to public network!
+      - "127.0.0.1:5001:5001"
+    # Security hardening
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    # Networking - isolated network
+    networks:
+      - sqli-lab-isolated
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:5001/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  sqli-lab-isolated:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.28.0.0/16

@@ -1,0 +1,133 @@
+{% extends "../base.html" %}
+{% block content %}
+<div class="container">
+    <!-- Alert Banner -->
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+        <div>
+            <h4><strong>VULNERABLE LAB - TIME-BASED SQLi</strong></h4>
+            <p class="mb-0">This demonstrates time-based blind SQL injection.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-clock"></i> Time-Based Blind SQLi Demo
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Time-based injection measures response delays to infer data</p>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-code"></i> Vulnerable Code</h6>
+                        <div class="card bg-dark text-success p-3">
+                            <pre><code>query = f"SELECT 1 FROM users WHERE username = '{user_input}'"</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <p class="mb-0"><strong>Note:</strong> SQLite doesn't have SLEEP(), so we simulate time-based behavior. 
+                        In MySQL, you'd use <code>SLEEP(5)</code>, in PostgreSQL <code>pg_sleep(5)</code>.</p>
+                    </div>
+
+                    <form method="GET" action="/time-demo" class="mb-4">
+                        <div class="input-group">
+                            <span class="input-group-text">Username:</span>
+                            <input type="text" name="check" class="form-control form-control-lg" 
+                                   value="{{ check|default('admin') }}" placeholder="admin' AND SLEEP(5)--">
+                            <button class="btn btn-primary btn-lg" type="submit">
+                                <i class="fas fa-search"></i> Check (with delay)
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="alert alert-{{ 'success' if result and 'True' in result else 'danger' }}">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock"></i> Response Time: {{ elapsed|round(3) }} seconds
+                        </h5>
+                        <p class="mb-0 mt-1">{{ result }}</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <h6><i class="fas fa-lightbulb"></i> How Time-Based Works</h6>
+                        <ol class="small">
+                            <li>Inject a query that causes delay if condition is true</li>
+                            <li>Measure the response time</li>
+                            <li>If response is delayed (5+ seconds), condition is TRUE</li>
+                            <li>Extract data character by character</li>
+                        </ol>
+
+                        <hr>
+
+                        <h6><i class="fas fa-list"></i> Database-Specific Functions</h6>
+                        <div class="card bg-light mb-2">
+                            <div class="card-body p-2">
+                                <p class="mb-1"><strong>MySQL:</strong> <code>SLEEP(5)</code></p>
+                            </div>
+                        </div>
+                        <div class="card bg-light mb-2">
+                            <div class="card-body p-2">
+                                <p class="mb-1"><strong>PostgreSQL:</strong> <code>pg_sleep(5)</code></p>
+                            </div>
+                        </div>
+                        <div class="card bg-light mb-2">
+                            <div class="card-body p-2">
+                                <p class="mb-1"><strong>SQL Server:</strong> <code>WAITFOR DELAY '0:0:5'</code></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-book"></i> Time-Based Guide</h5>
+                </div>
+                <div class="card-body">
+                    <h6><i class="fas fa-bullseye"></i> Use Cases</h6>
+                    <ul class="small">
+                        <li>No output from query</li>
+                        <li>No error messages</li>
+                        <li>Blind injection scenario</li>
+                        <li>Extract data slowly but reliably</li>
+                    </ul>
+
+                    <hr>
+
+                    <h6><i class="fas fa-list"></i> Example Payloads</h6>
+                    <div class="card bg-light p-2 mb-2">
+                        <p class="small mb-1"><code>admin' AND SLEEP(5)--</code></p>
+                        <p class="small text-muted">Always delay if admin exists</p>
+                    </div>
+                    <div class="card bg-light p-2 mb-2">
+                        <p class="small mb-1"><code>admin' AND (CASE WHEN (1=1) THEN 1 ELSE SLEEP(5) END)--</code></p>
+                        <p class="small text-muted">Conditional delay</p>
+                    </div>
+
+                    <hr>
+
+                    <h6><i class="fas fa-shield-alt"></i> Prevention</h6>
+                    <p class="small">
+                        Use parameterized queries. Implement proper error handling.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-eye"></i> Query Inspector</h5>
+                </div>
+                <div class="card-body bg-dark text-success">
+                    <pre><code>{{ last_query }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

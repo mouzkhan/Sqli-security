@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <!-- Warning Banner -->
+        <div class="warning-banner">
+            <div class="d-flex align-items-start">
+                <i class="fas fa-exclamation-triangle fa-2x me-3 text-warning"></i>
+                <div>
+                    <h5 class="mb-1"><strong>⚠️ Training Environment</strong></h5>
+                    <p class="mb-0 text-muted small">
+                        This is a controlled security training environment. All activities are logged for educational purposes.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Card -->
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-lock fa-lg me-2"></i>
+                    <h4 class="mb-0">Employee Authentication Portal</h4>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-user me-2"></i>Username
+                        </label>
+                        <input type="text" name="username" class="form-control form-control-lg" 
+                               placeholder="Enter your username" required>
+                        <div class="form-text text-muted">
+                            <i class="fas fa-lightbulb"></i> Hint: Try authentication bypass techniques
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-key me-2"></i>Password
+                        </label>
+                        <input type="password" name="password" class="form-control form-control-lg" 
+                               placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Authenticate
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Level Indicator -->
+                <div class="mt-4">
+                    <small class="text-muted">Current Training Level:</small>
+                    <span class="level-indicator level-1">Level 1: Auth Bypass</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Security Notice -->
+        <div class="card mt-3">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-shield-alt text-success fa-2x me-3"></i>
+                    <div>
+                        <h6 class="mb-1">Security Training Notice</h6>
+                        <p class="mb-0 text-muted small">
+                            All login attempts are logged. Unauthorized access attempts are prohibited.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

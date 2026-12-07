@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="sidebar">
+                <h5><i class="fas fa-layer-group"></i> {{ module.title }}</h5>
+                <p class="small text-muted mt-2">{{ module.description }}</p>
+                <hr>
+                <h6 class="small text-uppercase text-muted">Lessons</h6>
+                <div class="list-group mt-3">
+                    {% for lp in lessons %}
+                    <a href="/dashboard/lesson/{{ lp.lesson.id }}" class="list-group-item list-group-item-action {{ 'active' if loop.first else '' }}">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">
+                                {% if lp.completed %}
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                {% else %}
+                                <i class="fas fa-circle text-muted me-2"></i>
+                                {% endif %}
+                                {{ lp.lesson.title }}
+                            </h6>
+                        </div>
+                        <p class="mb-1 small">{{ lp.lesson.content[:100] }}...</p>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-book"></i> Lessons
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% for lp in lessons %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                {% if lp.completed %}
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                {% else %}
+                                <i class="fas fa-circle text-muted me-2"></i>
+                                {% endif %}
+                                {{ lp.lesson.title }}
+                            </h5>
+                            <div class="card-text">
+                                {{ lp.lesson.content }}
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-clock"></i> {{ lp.lesson.estimated_time }} min read
+                                </small>
+                                {% if not lp.completed %}
+                                <a href="/dashboard/exercise/{{ lp.lesson.exercises[0].id }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-check"></i> Complete Lesson
+                                </a>
+                                {% else %}
+                                <span class="btn btn-sm btn-success" disabled>
+                                    <i class="fas fa-check"></i> Completed
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-question-circle"></i> {{ exercise.title }}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">{{ exercise.description }}</p>
+                    <hr>
+                    
+                    <form method="POST" action="/dashboard/submit-quiz">
+                        <input type="hidden" name="exercise_id" value="{{ exercise.id }}">
+                        
+                        {% for question in questions %}
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <span class="badge bg-secondary me-2">{{ loop.index }}</span>
+                                    {{ question.question }}
+                                </h6>
+                                
+                                <div class="mt-3">
+                                    {% for idx, option in enumerate(question.options) %}
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question_{{ question.id }}" 
+                                               id="q{{ question.id }}_{{ idx }}" value="{{ idx }}">
+                                        <label class="form-check-label" for="q{{ question.id }}_{{ idx }}">
+                                            {{ option }}
+                                        </label>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                
+                                {% if question.explanation %}
+                                <div class="alert alert-info mt-3 small">
+                                    <i class="fas fa-lightbulb"></i> {{ question.explanation }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="/dashboard/lesson/{{ lesson.id }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Submit Answers
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

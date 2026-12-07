@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Warning Banner -->
+<div class="warning-banner">
+    <div class="d-flex align-items-start">
+        <i class="fas fa-exclamation-triangle fa-2x me-3 text-warning"></i>
+        <div>
+            <h5 class="mb-1"><strong>⚠️ Training Environment</strong></h5>
+            <p class="mb-0 text-muted small">
+                This is a controlled security training environment. All activities are logged for educational purposes.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Welcome Section -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <i class="fas fa-eye me-2"></i>Blind SQL Injection Training
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-8">
+                <h4>What is Blind SQL Injection?</h4>
+                <p class="text-muted">
+                    Blind SQL Injection occurs when the application doesn't display database errors or data, 
+                    but you can still extract information by observing the application's behavior.
+                </p>
+                
+                <div class="edu-content">
+                    <h5><i class="fas fa-lightbulb"></i> How It Works</h5>
+                    <p>
+                        Instead of seeing data directly, you send queries that return <strong>True</strong> or <strong>False</strong> 
+                        based on conditions. By testing different conditions, you can extract data character by character.
+                    </p>
+                </div>
+                
+                <div class="edu-content">
+                    <h5><i class="fas fa-code"></i> Attack Technique</h5>
+                    <p>
+                        1. Send a query with a condition (e.g., <code>AND 1=1</code>)<br>
+                        2. Observe if the response is different<br>
+                        3. If different, the condition is <strong>True</strong><br>
+                        4. If same, the condition is <strong>False</strong><br>
+                        5. Repeat to extract data bit by bit
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h6 class="card-title">Attack Status</h6>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="status-badge status-vulnerable me-2">Vulnerable</span>
+                            <small>Current Mode</small>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <span class="status-badge status-secure me-2">Secure</span>
+                            <small>After Fix</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Attack Module -->
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Attack Form -->
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <i class="fas fa-vial me-2"></i>Attack Module
+            </div>
+            <div class="card-body">
+                <form method="GET" action="/blind">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-keyboard me-2"></i>Test Payload
+                        </label>
+                        <input type="text" name="check" class="form-control form-control-lg" 
+                               placeholder="Enter SQL injection payload..." value="{{ request.args.get('check', '') }}">
+                        <div class="form-text text-muted">
+                            <i class="fas fa-info-circle"></i> Try: <code>admin' OR '1'='1</code>
+                        </div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>Execute Attack
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Results -->
+        <div class="card mt-3">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-check-circle me-2"></i>Attack Result
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <h5 class="mb-2"><i class="fas fa-trophy"></i> Result</h5>
+                    <p class="mb-0">
+                        <strong>{{ result|default('No result yet') }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Educational Content -->
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <i class="fas fa-book me-2"></i>Learning Resources
+            </div>
+            <div class="card-body">
+                <h6 class="card-title">Key Concepts</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Boolean-based extraction
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Time-based extraction
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Error-based extraction
+                    </li>
+                </ul>
+                
+                <h6 class="card-title mt-3">Common Payloads</h6>
+                <div class="payload-box">
+                    <code>admin' OR '1'='1</code>
+                </div>
+                <div class="payload-box">
+                    <code>admin' AND '1'='2</code>
+                </div>
+                <div class="payload-box">
+                    <code>admin' AND SLEEP(5)--</code>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Query Inspector -->
+        <div class="card mt-3">
+            <div class="card-header bg-warning text-dark">
+                <i class="fas fa-eye me-2"></i>Query Inspector
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-2">
+                    <i class="fas fa-info-circle"></i> 
+                    This shows the exact SQL query sent to the database.
+                </p>
+                <div class="query-log">
+                    {{ last_query|default('No query executed yet') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <!-- Welcome Section -->
+    <div class="alert alert-info d-flex align-items-center">
+        <i class="fas fa-user-circle fa-2x me-3"></i>
+        <div>
+            <h4 class="mb-0">Welcome back, {{ current_user.username }}!</h4>
+            <p class="mb-0 text-muted">Continue your learning journey</p>
+        </div>
+    </div>
+
+    <!-- Progress Summary -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                    <h5>Total Progress</h5>
+                    <div class="h2 mb-0">
+                        {% set total_lessons = module_progress|map(attribute='total')|sum %}
+                        {% set total_completed = module_progress|map(attribute='completed')|sum %}
+                        {{ (total_completed / total_lessons * 100) | int if total_lessons > 0 else 0 }}%
+                    </div>
+                    <p class="text-muted">
+                        {{ total_completed }} of {{ total_lessons }} lessons completed
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    <h5>Completed</h5>
+                    <div class="h2 mb-0">
+                        {{ module_progress|map(attribute='completed')|sum }}
+                    </div>
+                    <p class="text-muted">
+                        Lessons completed
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-award fa-3x text-warning mb-3"></i>
+                    <h5>Modules</h5>
+                    <div class="h2 mb-0">
+                        {{ module_progress|selectattr('completed', 'eq', 'total')|list|length }}
+                    </div>
+                    <p class="text-muted">
+                        Modules completed
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modules List -->
+    <h2 class="mb-4">Learning Modules</h2>
+    <div class="row">
+        {% for mp in module_progress %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{{ mp.module.title }}</h5>
+                    {% if mp.completed == mp.total %}
+                    <span class="badge bg-success">Completed</span>
+                    {% elif mp.completed > 0 %}
+                    <span class="badge bg-warning text-dark">{{ mp.percentage }}%</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Progress</span>
+                            <span>{{ mp.percentage }}%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar bg-primary" role="progressbar" 
+                                 style="width: {{ mp.percentage }}%" 
+                                 aria-valuenow="{{ mp.percentage }}" 
+                                 aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                    <p class="card-text text-muted">{{ mp.module.description }}</p>
+                    <a href="/dashboard/module/{{ mp.module.id }}" class="btn btn-outline-primary w-100">
+                        Continue Learning
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No modules available yet.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,137 +1,28 @@
-from flask import Flask, render_template, request, redirect, url_for, session, flash
-import sqlite3
+"""Main application entry point for the secure SQL Injection Training Platform."""
+
 import os
+from secure_app import create_app, db
+from secure_app.models import User, Module, Lesson
 
-app = Flask(__name__)
-app.secret_key = "change_this_in_production"
-DB_NAME = "sqli_lab.db"
+# Determine configuration based on environment
+config_name = os.environ.get('FLASK_ENV', 'development')
+if config_name == 'production':
+    config_class = 'secure_app.config.ProductionConfig'
+elif config_name == 'testing':
+    config_class = 'secure_app.config.TestingConfig'
+else:
+    config_class = 'secure_app.config.DevelopmentConfig'
 
-def get_db():
-    conn = sqlite3.connect(DB_NAME)
-    conn.row_factory = sqlite3.Row
-    return conn
+app = create_app()
+app.config.from_object(config_class)
 
-@app.route('/')
-def index():
-    if 'user' in session:
-        return redirect(url_for('dashboard'))
-    return redirect(url_for('login'))
-
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
-        
-        conn = get_db()
-        cursor = conn.cursor()
-        
-        # ⚠️ VULNERABLE CODE: String Concatenation
-        query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
-        
-        print(f"--- LOGIN QUERY ---\n{query}\n-------------------")
-        
-        try:
-            cursor.execute(query)
-            user = cursor.fetchone()
-            conn.close()
-            
-            if user:
-                session['user'] = user['username']
-                session['role'] = user['role']
-                return redirect(url_for('dashboard'))
-            else:
-                flash("Invalid credentials")
-        except Exception as e:
-            flash(f"Error: {e}")
-            conn.close()
-
-    return render_template('login.html')
-
-@app.route('/dashboard')
-def dashboard():
-    if 'user' not in session:
-        return redirect(url_for('login'))
-    
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    search_query = request.args.get('search', '')
-    
-    # ⚠️ VULNERABLE CODE: Search Function
-    query = f"SELECT * FROM users WHERE username LIKE '%{search_query}%'"
-    
-    print(f"--- SEARCH QUERY ---\n{query}\n-------------------")
-    
-    cursor.execute(query)
-    users = cursor.fetchall()
-    conn.close()
-    
-    return render_template('dashboard.html', users=users, search=search_query, last_query=query)
-
-@app.route('/blind')
-def blind_injection():
-    if 'user' not in session:
-        return redirect(url_for('login'))
-    
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    user_input = request.args.get('check', '')
-    
-    # Vulnerable Logic
-    query = f"SELECT 1 FROM users WHERE username = '{user_input}'"
-    
-    print(f"--- BLIND QUERY ---\n{query}\n-------------------")
-    
-    try:
-        cursor.execute(query)
-        result = cursor.fetchone()
-        conn.close()
-        
-        if result:
-            return render_template('blind_injection.html', result="User Exists! (True)", last_query=query)
-        else:
-            return render_template('blind_injection.html', result="User Not Found! (False)", last_query=query)
-    except Exception as e:
-        return render_template('blind_injection.html', result=f"Error: {e}", last_query=query)
-
-@app.route('/time')
-def time_injection():
-    if 'user' not in session:
-        return redirect(url_for('login'))
-    
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    user_input = request.args.get('check', '')
-    
-    # Vulnerable Logic
-    query = f"SELECT 1 FROM users WHERE username = '{user_input}'"
-    
-    print(f"--- TIME QUERY ---\n{query}\n-------------------")
-    
-    try:
-        cursor.execute(query)
-        result = cursor.fetchone()
-        conn.close()
-        
-        if result:
-            return render_template('time_based.html', result="User Exists! (True)", last_query=query)
-        else:
-            return render_template('time_based.html', result="User Not Found! (False)", last_query=query)
-    except Exception as e:
-        return render_template('time_based.html', result=f"Error: {e}", last_query=query)
-
-@app.route('/logout')
-def logout():
-    session.clear()
-    return redirect(url_for('login'))
+# Create database tables if they don't exist
+with app.app_context():
+    db.create_all()
 
 if __name__ == '__main__':
-    if not os.path.exists(DB_NAME):
-        print("Database not found. Running init_db.py...")
-        import init_db
-        init_db.init_db()
-    
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    app.run(
+        host='127.0.0.1',
+        port=5000,
+        debug=app.config.get('DEBUG', True)
+    )

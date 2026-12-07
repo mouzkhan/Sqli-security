@@ -1,0 +1,131 @@
+{% extends "../base.html" %}
+{% block content %}
+<div class="container">
+    <!-- Alert Banner -->
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+        <div>
+            <h4><strong>VULNERABLE LAB</strong></h4>
+            <p class="mb-0">This application contains intentional SQL injection vulnerabilities for educational purposes.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-shield-ban"></i> Vulnerable Lab</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/dashboard?search=">Search</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/union-demo">UNION Demo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/error-demo">Error Demo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/blind-demo">Blind Demo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/time-demo">Time Demo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-search"></i> User Directory Search
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Search for users by username</p>
+                    
+                    <form method="GET" action="/dashboard" class="mb-4">
+                        <div class="input-group">
+                            <input type="text" name="search" class="form-control form-control-lg" 
+                                   value="{{ search }}" placeholder="Search users...">
+                            <button class="btn btn-primary btn-lg" type="submit">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-lightbulb"></i> Try This Payload</h6>
+                        <p class="mb-0"><code>' UNION SELECT 1,2,3,4 FROM secrets--</code></p>
+                        <small class="text-muted">This payload will show you how UNION injection works</small>
+                    </div>
+
+                    {% if users %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Username</th>
+                                    <th>Password</th>
+                                    <th>Role</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                <tr>
+                                    <td>{{ user[0] }}</td>
+                                    <td><strong>{{ user[1] }}</strong></td>
+                                    <td>{{ user[2] }}</td>
+                                    <td><span class="badge bg-{{ 'danger' if user[3] == 'admin' else 'primary' }}">{{ user[3] }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-inbox"></i> No users found. Try a search!
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Query Inspector -->
+            <div class="card mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-eye"></i> Query Inspector</h5>
+                </div>
+                <div class="card-body bg-dark text-success">
+                    <pre><code>{{ last_query }}</code></pre>
+                </div>
+            </div>
+
+            <!-- Security Notice -->
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-book"></i> Learning Guide</h5>
+                </div>
+                <div class="card-body">
+                    <h6><i class="fas fa-bullseye"></i> Objectives</h6>
+                    <ul class="small">
+                        <li>Understand UNION-based SQL injection</li>
+                        <li>Learn to match column counts</li>
+                        <li>Extract hidden data from other tables</li>
+                    </ul>
+
+                    <hr>
+
+                    <h6><i class="fas fa-shield-alt"></i> Secure Coding</h6>
+                    <p class="small">
+                        Use parameterized queries to prevent SQL injection:
+                    </p>
+                    <div class="card bg-success text-white p-2">
+                        <pre><code>query = "SELECT * FROM users WHERE username LIKE ?"
+cursor.execute(query, (f'%{search}%',))</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

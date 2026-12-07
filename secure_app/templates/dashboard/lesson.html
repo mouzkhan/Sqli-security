@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="row">
+        <!-- Lesson Content -->
+        <div class="col-lg-9 mb-4">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-book"></i> {{ lesson.title }}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <p>{{ lesson.content }}</p>
+                    </div>
+                    
+                    <h5>Exercises</h5>
+                    <div class="row">
+                        {% for exercise in exercises %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ exercise.title }}</h6>
+                                    <p class="card-text small">{{ exercise.description }}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-secondary">{{ exercise.type }}</span>
+                                        <a href="/dashboard/exercise/{{ exercise.id }}" class="btn btn-sm btn-primary">
+                                            Start <i class="fas fa-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i> No exercises available for this lesson yet.
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="sidebar">
+                <h6><i class="fas fa-info-circle"></i> Lesson Info</h6>
+                <ul class="list-unstyled mt-3">
+                    <li class="mb-2">
+                        <i class="fas fa-clock text-primary me-2"></i>
+                        Estimated Time: {{ lesson.estimated_time }} minutes
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-file-alt text-primary me-2"></i>
+                        Total Exercises: {{ exercises|length }}
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-layer-group text-primary me-2"></i>
+                        Module: {{ lesson.module.title }}
+                    </li>
+                </ul>
+                
+                <hr>
+                
+                <a href="/dashboard/module/{{ lesson.module.id }}" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-arrow-left"></i> Back to Module
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

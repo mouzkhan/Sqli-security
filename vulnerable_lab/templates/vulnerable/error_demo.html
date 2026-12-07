@@ -1,0 +1,129 @@
+{% extends "../base.html" %}
+{% block content %}
+<div class="container">
+    <!-- Alert Banner -->
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+        <div>
+            <h4><strong>VULNERABLE LAB - ERROR-BASED SQLi</strong></h4>
+            <p class="mb-0">This demonstrates error-based SQL injection vulnerabilities.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-bug"></i> Error-Based Injection Demo
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Enter a user ID to see error-based SQL injection in action</p>
+                    
+                    <form method="GET" action="/error-demo" class="mb-4">
+                        <div class="input-group">
+                            <span class="input-group-text">User ID:</span>
+                            <input type="text" name="id" class="form-control form-control-lg" 
+                                   value="{{ id|default('1') }}" placeholder="1">
+                            <button class="btn btn-danger btn-lg" type="submit">
+                                <i class="fas fa-search"></i> Lookup
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="alert alert-warning">
+                        <h6><i class="fas fa-code"></i> Vulnerable Code</h6>
+                        <div class="card bg-dark text-success p-3">
+                            <pre><code>query = f"SELECT * FROM users WHERE id = {user_input}"</code></pre>
+                        </div>
+                    </div>
+
+                    {% if error %}
+                    <div class="card border-danger mt-4">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Database Error</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted">Notice how the error message reveals the database structure:</p>
+                            <pre><code>{{ error }}</code></pre>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if user %}
+                    <div class="card mt-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="fas fa-user"></i> User Found</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <tr><th>ID</th><td>{{ user['id'] }}</td></tr>
+                                    <tr><th>Username</th><td>{{ user['username'] }}</td></tr>
+                                    <tr><th>Password</th><td>{{ user['password'] }}</td></tr>
+                                    <tr><th>Role</th><td>{{ user['role'] }}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    {% elif message %}
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle"></i> {{ message }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-book"></i> Error-Based Guide</h5>
+                </div>
+                <div class="card-body">
+                    <h6><i class="fas fa-bullseye"></i> How It Works</h6>
+                    <ol class="small">
+                        <li>Trigger database error with malformed query</li>
+                        <li>Error message reveals table/column names</li>
+                        <li>Use error messages to extract data</li>
+                    </ol>
+
+                    <hr>
+
+                    <h6><i class="fas fa-list"></i> Example Payloads</h6>
+                    <div class="card bg-light p-2 mb-2">
+                        <code class="small">1 AND 1=1</code>
+                        <p class="small text-muted">No error (normal)</p>
+                    </div>
+                    <div class="card bg-light p-2 mb-2">
+                        <code class="small">1 AND (SELECT * FROM users)</code>
+                        <p class="small text-muted">Error reveals table structure</p>
+                    </div>
+                    <div class="card bg-light p-2 mb-2">
+                        <code class="small">1 AND 1=CONVERT(int,(SELECT TOP 1 table_name FROM information_schema.tables))</code>
+                        <p class="small text-muted">Extract table names via error</p>
+                    </div>
+
+                    <hr>
+
+                    <h6><i class="fas fa-shield-alt"></i> Prevention</h6>
+                    <p class="small">
+                        Never expose database errors to users. Use parameterized queries.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-eye"></i> Query Inspector</h5>
+                </div>
+                <div class="card-body bg-dark text-success">
+                    <pre><code>{{ last_query }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+    <h1>About This Platform</h1>
+    
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Mission</h5>
+        </div>
+        <div class="card-body">
+            <p>This SQL Injection Security Training Platform is designed to help security professionals, developers, and students:</p>
+            <ul>
+                <li>Understand SQL injection vulnerabilities</li>
+                <li>Learn various SQL injection techniques</li>
+                <li>Master secure coding practices</li>
+                <li>Prepare for security certifications</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Curriculum</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Fundamentals</h6>
+                    <ul class="small">
+                        <li>What is SQL Injection?</li>
+                        <li>Types of SQL injection</li>
+                        <li>How databases work</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6>Advanced Topics</h6>
+                    <ul class="small">
+                        <li>Authentication bypass</li>
+                        <li>Union-based injection</li>
+                        <li>Blind SQL injection</li>
+                        <li>Time-based and error-based</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Learning Outcomes</h5>
+        </div>
+        <div class="card-body">
+            <ul>
+                <li>Identify SQL injection vulnerabilities in code</li>
+                <li>Construct and execute SQL injection payloads</li>
+                <li>Implement secure coding practices</li>
+                <li>Pass security certifications with confidence</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="alert alert-info">
+        <h5><i class="fas fa-info-circle"></i> Platform Information</h5>
+        <p><strong>Version:</strong> 1.0.0</p>
+        <p><strong>Framework:</strong> Flask (Python)</p>
+        <p><strong>Database:</strong> SQLAlchemy ORM</p>
+        <p><strong>Security:</strong> Parameterized queries, input validation, rate limiting</p>
+    </div>
+</div>
+{% endblock %}
