@@ -3,8 +3,6 @@
 # WARNING: This application is intentionally vulnerable. Do not expose to public networks.
 # Only run on localhost for educational purposes.
 
-version: '3.8'
-
 services:
   vulnerable_lab:
     build:

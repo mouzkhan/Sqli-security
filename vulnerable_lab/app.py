@@ -269,4 +269,6 @@ def logout():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='127.0.0.1', port=5001)
+    # Don't use debug mode in production (Docker)
+    debug_mode = os.environ.get('FLASK_DEBUG', '0').lower() == '1'
+    app.run(host='127.0.0.1', port=5001, debug=debug_mode)

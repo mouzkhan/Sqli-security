@@ -21,15 +21,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first for better caching
-COPY vulnerable_lab/requirements.txt .
+COPY requirements.txt .
 
 # Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application code
-COPY vulnerable_lab/app.py .
-COPY vulnerable_lab/templates/ ./templates/
-COPY vulnerable_lab/init_db.py .
+COPY app.py .
+COPY templates/ ./templates/
+COPY init_db.py .
 
 # Create data directory with restricted permissions
 RUN mkdir -p /data && chown appuser:appgroup /data && chmod 750 /data

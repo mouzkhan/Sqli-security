@@ -91,11 +91,29 @@ Since Docker is not available:
 ### Database Verification
 
 ```bash
-# Verified via Python script
-Users: 5 (alice, bob, charlie, admin, demo)
-Secrets: 3 (including FLAG{Vulnerable_Lab_Demo})
-Products: 5 (Laptop, Mouse, Keyboard, Monitor, Headphones)
-Orders: 3
+# Database contents
+docker exec sqli-lab-vulnerable sqlite3 /app/vulnerable_lab.db "SELECT * FROM users;"
+```
+
+**Result (5 users with plaintext passwords):**
+```
+1|alice|password123|user
+2|bob|secret456|user
+3|charlie|charlie789|user
+4|admin|admin123|admin
+5|demo|demo123|user
+```
+
+```bash
+# Hidden secrets table
+docker exec sqli-lab-vulnerable sqlite3 /app/vulnerable_lab.db "SELECT * FROM secrets;"
+```
+
+**Result (3 secrets):**
+```
+1|FLAG{Vulnerable_Lab_Demo}|training
+2|SECRET_KEY: sk_test_12345|api
+3|API_TOKEN: abc123xyz|api
 ```
 
 ### Security Controls Verified
